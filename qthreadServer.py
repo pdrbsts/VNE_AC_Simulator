@@ -1,8 +1,3 @@
-# Decompiled with PyLingual (https://pylingual.io)
-# Internal filename: 'qthreadServer.py'
-# Bytecode version: 3.9.0beta5 (3425)
-# Source timestamp: 1970-01-01 00:00:00 UTC (0)
-
 from PyQt6.QtCore import QThread, pyqtSignal
 import time
 import sqlite3
@@ -16,15 +11,9 @@ import sys
 import traceback
 import datetime
 
-# Server listener config: one (port, use_tls) pair per socket to bind. TLS is
-# applied to the listening socket, so a single listener can never answer both
-# protocols -- serving HTTP and HTTPS at once takes two sockets. The original
-# hardcoded HTTPS on 443; launcher.py may override LISTENERS before the UI is
-# built (the server thread reads it when it starts, from WidgetIf.__init__).
 HTTP = (80, False)
 HTTPS = (443, True)
 LISTENERS = [HTTP, HTTPS]
-
 
 class ThreadServerQT(QThread):
     __instance = None
@@ -280,23 +269,23 @@ class ThreadServerQT(QThread):
                 conn.commit()
                 conn.close()
             def getStackerDetails(self):
+                # The denominations come from the table, not from a literal:
+                # 192.168.1.218 reports every note the stacker knows about,
+                # which includes 20000 and 50000. STACKER_CONTENT already had
+                # all seven rows while the old literal listed only five.
                 conn = sqlite3.connect('db.s3db')
                 c = conn.cursor()
                 dict = {}
-                for elem in [500, 1000, 2000, 5000, 10000]:
-                    query = 'SELECT NUMERO FROM STACKER_CONTENT WHERE DENOM=' + str(elem)
-                    c.execute(query)
-                    row = c.fetchone()
-                    dict[elem] = int(row[0])
+                c.execute('SELECT DENOM,NUMERO FROM STACKER_CONTENT ORDER BY DENOM')
+                for row in c.fetchall():
+                    dict[int(row[0])] = int(row[1])
                 conn.close()
                 return dict
             def resetContentStacker(self):
                 conn = sqlite3.connect('db.s3db')
                 c = conn.cursor()
-                for elem in [500, 1000, 2000, 5000, 10000]:
-                    query = 'UPDATE STACKER_CONTENT SET NUMERO=0 WHERE DENOM=' + str(elem)
-                    c.execute(query)
-                    conn.commit()
+                c.execute('UPDATE STACKER_CONTENT SET NUMERO=0')
+                conn.commit()
                 conn.close()
                 return 1
             def do_GET(self):
@@ -400,11 +389,19 @@ class ThreadServerQT(QThread):
                             operatore = opName.replace('/\\s+/', '%20')
                             stringCommand = 'deletePayment#' + str(id) + '#' + str(tipo_ann) + '#' + operatore + '#'
                         elif tipo == 5 or tipo == 6:
+                            # Measured on 192.168.1.218 with an empty list:
+                            # {"list_length": "0", "tipo": 5} -- no req_status
+                            # at all, and the length is a string. Every other
+                            # call carries req_status, so this one is the
+                            # exception rather than the rule.
+                            #
+                            # Only the empty case was observed: whether a
+                            # non-empty list also omits req_status, and what
+                            # shape pending_list takes, is still unmeasured.
                             jsonDict = {}
-                            jsonDict['req_status'] = 1
                             jsonDict['tipo'] = tipo
                             rows = self.getPendingPayment()
-                            jsonDict['list_length'] = len(rows)
+                            jsonDict['list_length'] = str(len(rows))
                             if len(rows) > 0:
                                 dictPending = {}
                                 index = 0
@@ -464,17 +461,42 @@ class ThreadServerQT(QThread):
                             dictHopper['stacker'] = int(self.getDbData('CASSA_MONETE'))
                             totHopper = 0
                             for i in [1, 2, 5, 10, 20, 50, 100, 200]:
-                                qty = int(self.getDbCoins(i)[0])
+                                # One read per coin: getDbCoins opens its own
+                                # connection, and this used to call it five times
+                                # for the same row.
+                                coin = self.getDbCoins(i)
+                                qty = int(coin[0])
+                                minLevel = int(coin[1])
                                 totHopper += qty * i
                                 dictHopper['moneta_' + str(i)] = qty
-                                if qty < 20:
+                                # Alert 2 at one coin, not just at zero: measured
+                                # on 192.168.1.218 with the 100c hopper holding
+                                # exactly 1 (alert 2) while 20c and 50c held 2
+                                # (alert 1). The boundary is pinned between 1 and
+                                # 2, and is min_level-independent -- (0, min 5)
+                                # and (4, min 5) land on different alerts, and
+                                # (1, min 1) alerts at all, which no qty < min*k
+                                # rule can produce. Note this differs from the
+                                # recycler below, where one note is still only
+                                # alert 1. The original rule never emitted 2.
+                                #
+                                # The 1/0 threshold stays the original constant
+                                # 20. All 11 coin readings so far have qty < 20
+                                # and qty < min_level agreeing, so they cannot
+                                # tell the two apart. To settle it, load any
+                                # denomination whose min_level is under 20 (50c,
+                                # min 4) up to ~10 coins: alert 1 means the
+                                # constant wins, alert 0 means min_level does.
+                                if qty <= 1:
+                                    dictHopper['moneta_' + str(i) + '_alert'] = 2
+                                elif qty < 20:
                                     dictHopper['moneta_' + str(i) + '_alert'] = 1
                                 else:
                                     dictHopper['moneta_' + str(i) + '_alert'] = 0
-                                dictHopper['moneta_' + str(i) + '_accept'] = int(self.getDbCoins(i)[3])
-                                dictHopper['moneta_' + str(i) + '_recycle'] = int(self.getDbCoins(i)[4])
-                                dictHopper['moneta_' + str(i) + '_min_level'] = int(self.getDbCoins(i)[1])
-                                dictHopper['moneta_' + str(i) + '_max_level'] = int(self.getDbCoins(i)[2])
+                                dictHopper['moneta_' + str(i) + '_accept'] = int(coin[3])
+                                dictHopper['moneta_' + str(i) + '_recycle'] = int(coin[4])
+                                dictHopper['moneta_' + str(i) + '_min_level'] = minLevel
+                                dictHopper['moneta_' + str(i) + '_max_level'] = int(coin[2])
                                 dictHopper['moneta_' + str(i) + '_cashbox'] = 0
                             dictHopper['totalInRecycle'] = totHopper
                             dictRecycler = {}
@@ -488,17 +510,29 @@ class ThreadServerQT(QThread):
                                 valoreCassetta = int(self.getDbRecycler(i)[0])
                                 qty = int(self.getDbRecycler(i)[1])
                                 totRecycler += qty * valoreCassetta
+                                minLevel = self.getLivelliMinimiBanconote(i)
                                 tempDict = {}
                                 tempDict['valore'] = valoreCassetta
                                 tempDict['quantita'] = str(qty)
+                                # Constant threshold, NOT min_level. Measured on
+                                # 192.168.1.218 with notes loaded: cassette 3
+                                # has min_level 0 and still reports alert 1 at
+                                # one note, so the configured minimum plays no
+                                # part. A min_level version of this rule was
+                                # tried and falsified by that reading.
+                                #
+                                # Zero, not <= 1, is the alert 2 boundary here:
+                                # one note is alert 1 on all three cassettes
+                                # measured. The hopper above draws that line one
+                                # step higher (one coin is already alert 2), so
+                                # the two peripherals do NOT share a rule.
                                 if qty == 0:
                                     tempDict['alert'] = 2
+                                elif qty < 6:
+                                    tempDict['alert'] = 1
                                 else:
-                                    if qty < 6:
-                                        tempDict['alert'] = 1
-                                    else:
-                                        tempDict['alert'] = 0
-                                tempDict['min_level'] = str(self.getLivelliMinimiBanconote(i))
+                                    tempDict['alert'] = 0
+                                tempDict['min_level'] = str(minLevel)
                                 tempDict['max_level'] = str(self.getLivelliMassimiBanconote(i))
                                 dictRecycler['banconota_' + str(i)] = tempDict
                             dictRecycler['totalInRecycle'] = totRecycler
@@ -672,13 +706,15 @@ class ThreadServerQT(QThread):
                             jsonDict['refund_list'] = arrayPayments
                             respMacchina = json.dumps(jsonDict)
                         elif tipo == 70:
+                            # 192.168.1.218 does not implement this: it answers
+                            # {"mess": 102, "req_status": 2}. This used to return
+                            # two invented withdrawals with fixed dates, which
+                            # was worse than useless -- a client testing against
+                            # the simulator saw data the real machine never
+                            # sends. Same for tipo 72 and 73 below.
                             jsonDict = {}
-                            jsonDict['req_status'] = 1
-                            arrayWithdrawals = []
-                            arrayWithdrawals.append({'date': 1499266246, 'value': 5000, 'operator': 'op1'})
-                            arrayWithdrawals.append({'date': 1599266246, 'value': 2000, 'operator': 'op2'})
-                            jsonDict['tipo'] = 70
-                            jsonDict['withdrawals'] = arrayWithdrawals
+                            jsonDict['req_status'] = 2
+                            jsonDict['mess'] = 102
                             respMacchina = json.dumps(jsonDict)
                         elif tipo == 71:
                             dateStart = jsonBody['start_date']
@@ -709,32 +745,44 @@ class ThreadServerQT(QThread):
                                 refunded = int(elem[8])
                                 if refunded < 0:
                                     refunded = 0
-                                arrayPayments.append({'date': str(elem[0]), 'id': str(elem[1]), 'status': respStatus, 'amount': int(elem[3]), 'inserted': int(elem[4]), 'rest': int(elem[5]), 'refund': refunded, 'operator': str(elem[6]), 'cancelled_by': str(elem[7])})
+                                payment = {'date': str(elem[0]), 'id': str(elem[1]), 'status': respStatus, 'amount': int(elem[3]), 'inserted': int(elem[4]), 'rest': int(elem[5]), 'refund': refunded, 'operator': str(elem[6])}
+                                # cancelled_by only rides along on payments that
+                                # were actually cancelled. Measured on
+                                # 192.168.1.218 over 30 payments: present on all
+                                # 11 'deleted' and both 'returned', absent from
+                                # all 17 'completed'. Keying off ANNULLATO rather
+                                # than a status whitelist because 'pending',
+                                # 'partial' and 'notCompleted' never appeared in
+                                # that sample -- the column is set exactly when
+                                # someone cancels, whatever the resulting state.
+                                if elem[7] != None and str(elem[7]) != '':
+                                    payment['cancelled_by'] = str(elem[7])
+                                arrayPayments.append(payment)
                             jsonDict['tipo'] = 71
                             jsonDict['payments'] = arrayPayments
                             respMacchina = json.dumps(jsonDict)
                         elif tipo == 72:
+                            # Not implemented on 192.168.1.218 -- see tipo 70.
                             jsonDict = {}
-                            jsonDict['req_status'] = 1
-                            arrayOpenings = []
-                            arrayOpenings.append({'date': 1499266246, 'type': 0, 'operator': 'op1'})
-                            arrayOpenings.append({'date': 1499266246, 'type': 1, 'operator': 'op1'})
-                            jsonDict['tipo'] = 72
-                            jsonDict['openings'] = arrayOpenings
+                            jsonDict['req_status'] = 2
+                            jsonDict['mess'] = 102
                             respMacchina = json.dumps(jsonDict)
                         elif tipo == 73:
+                            # Not implemented on 192.168.1.218 -- see tipo 70.
                             jsonDict = {}
-                            jsonDict['req_status'] = 1
-                            arrayChiusure = []
-                            arrayChiusure.append({'operator': 'op1', 'date': 1499296632, 'start_date': 1499242632, 'total_in': 75000, 'total_out': 11050, 'total_payments': 63950, 'total_operator_in': 10000, 'total_operator_out': 2000, 'total_content': 200000})
-                            jsonDict['tipo'] = 73
-                            jsonDict['closings'] = arrayChiusure
+                            jsonDict['req_status'] = 2
+                            jsonDict['mess'] = 102
                             respMacchina = json.dumps(jsonDict)
                         elif tipo == 82:
                             jsonDict = {}
                             jsonDict['req_status'] = 1
                             jsonDict['tipo'] = tipo
                             jsonDict['version'] = 'SIM v' + self.getDbData('VERSION')
+                            # Measured on 192.168.1.218: tipo 82 also carries
+                            # the two peripheral firmware strings. Kept in
+                            # PROPERTIES so they travel with the database.
+                            jsonDict['fw_hopper'] = self.getDbData('FW_HOPPER')
+                            jsonDict['fw_recycler'] = self.getDbData('FW_RECYCLER')
                             respMacchina = json.dumps(jsonDict)
                         elif tipo == 90:
                             print(jsonBody)
@@ -742,6 +790,21 @@ class ThreadServerQT(QThread):
                                 if jsonBody.get('config').get('hopper_min_level_' + str(i))!= None:
                                     min_level = int(jsonBody.get('config').get('hopper_min_level_' + str(i)))
                                     self.setLivelliMinimiMonete(i, min_level)
+                                    # The hopper max follows the min, 40 above
+                                    # it. Measured on 192.168.1.218: a tipo 90
+                                    # setting only hopper_min_level_5 (44 -> 60)
+                                    # moved max_level 84 -> 100 by itself, and
+                                    # all eight denominations sit at exactly
+                                    # min + 40. Recyclers do NOT do this -- every
+                                    # cassette is capped at 70 whatever its min
+                                    # -- so this stays hopper-only.
+                                    #
+                                    # Ambiguous on one write: 'min + 40' and
+                                    # 'preserve the old span' both fit, because
+                                    # every span on that machine is already 40.
+                                    # An explicit hopper_max_level_N below still
+                                    # overrides this, as it is applied after.
+                                    self.setLivelliMassimiMonete(i, min_level + 40)
                                 if jsonBody.get('config').get('hopper_max_level_' + str(i))!= None:
                                     max_level = int(jsonBody.get('config').get('hopper_max_level_' + str(i)))
                                     self.setLivelliMassimiMonete(i, max_level)
