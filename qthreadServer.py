@@ -16,11 +16,14 @@ import sys
 import traceback
 import datetime
 
-# Server listener config. The original hardcoded HTTPS on 443; launcher.py may
-# override these before the UI is built (the server thread reads them when it
-# starts, from WidgetIf.__init__).
-PORT = 443
-USE_TLS = True
+# Server listener config: one (port, use_tls) pair per socket to bind. TLS is
+# applied to the listening socket, so a single listener can never answer both
+# protocols -- serving HTTP and HTTPS at once takes two sockets. The original
+# hardcoded HTTPS on 443; launcher.py may override LISTENERS before the UI is
+# built (the server thread reads it when it starts, from WidgetIf.__init__).
+HTTP = (80, False)
+HTTPS = (443, True)
+LISTENERS = [HTTP, HTTPS]
 
 
 class ThreadServerQT(QThread):
@@ -830,19 +833,49 @@ class ThreadServerQT(QThread):
                 pass
         def __init__(self, parent=None):
             QThread.__init__(self, parent)
-        def run(self):
-            self.myHdl = self.myHandler
-            self.myHdl.objectEmit = self
-            server = self.ThreadedTCPServer(('0.0.0.0', PORT), self.myHdl)
-            if USE_TLS:
+        def makeServer(self, port, useTls):
+            server = self.ThreadedTCPServer(('0.0.0.0', port), self.myHdl)
+            if useTls:
                 # Ported: ssl.wrap_socket() was removed in Python 3.12.
                 context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
                 context.load_cert_chain('server.pem')
                 server.socket = context.wrap_socket(server.socket, server_side=True)
-                print('server https on port ' + str(PORT))
-            else:
-                print('server http (no TLS) on port ' + str(PORT))
-            server.serve_forever()
+            return server
+        def run(self):
+            self.myHdl = self.myHandler
+            self.myHdl.objectEmit = self
+            # Bind everything before serving anything. One listener failing --
+            # port 80 already taken by IIS, server.pem missing -- must not cost
+            # us the others, so it is reported and skipped. All listeners share
+            # the one handler class, so whichever sockets come up serve the same
+            # API against the same UI.
+            servers = []
+            for port, useTls in LISTENERS:
+                try:
+                    servers.append(self.makeServer(port, useTls))
+                except Exception:
+                    print('server FAILED on port ' + str(port))
+                    print(traceback.format_exc())
+                else:
+                    if useTls:
+                        print('server https on port ' + str(port))
+                    else:
+                        print('server http (no TLS) on port ' + str(port))
+            if not servers:
+                # Returning leaves the UI up and the API deaf, which is poor --
+                # but raising here is worse: PyQt aborts the process on an
+                # unhandled exception in run(), so the window would vanish and
+                # the recipient of a --windowed build would see nothing at all.
+                # The per-listener failures above say why, in log/console.log.
+                print('NO LISTENER STARTED -- the simulator will not answer any command')
+                return
+            # serve_forever() blocks, so every listener but the last gets a
+            # thread of its own and the last one keeps this QThread alive.
+            for server in servers[:-1]:
+                t = threading.Thread(target=server.serve_forever)
+                t.daemon = True
+                t.start()
+            servers[-1].serve_forever()
     def __init__(self):
         if self.__instance is None:
             ThreadServerQT.__instance = ThreadServerQT.__ThreadServerQT()
