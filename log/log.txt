@@ -1,0 +1,9 @@
+
+17-07-2026 01:09:24.872283 RECEIVED: {'tipo': 5}
+17-07-2026 01:09:24.878180 RESPONSE: {"req_status": 1, "tipo": 5, "list_length": 0}
+20-07-2026 14:27:32.091199 RECEIVED: {'tipo': 1}
+20-07-2026 14:27:32.100504 RESPONSE: {"req_status": 2, "tipo": 1, "mess": 100}
+20-07-2026 14:35:28.361062 RECEIVED GET: /selfcashapi/
+20-07-2026 14:35:28.361132 RESPONSE: {"req_status": 2, "mess": 100}
+20-07-2026 14:35:28.363404 RECEIVED: {'tipo': 1}
+20-07-2026 14:35:28.371426 RESPONSE: {"req_status": 2, "tipo": 1, "mess": 100}

@@ -1,0 +1,288 @@
+WELCOME=Bem-vindo\n
+INFO_MACCHINA=Informação adicional
+VIRTUAL_KEYBOARD=Teclado virtual
+VERSIONE=versão tool
+VERSIONE_AC=versão AC
+STATO_MACCHINA_CONN=Estado da máquina:\nligada\n\n
+STATO_MACCHINA_DISC=Estado da máquina:\nnão ligada\n\n
+STATO_MACCHINA_DISC_SAFE=Estado da maquina:\nnão ligada\n\n
+LOW_LEVEL_COINS=Nível baixo\nmoedas:\n
+LOW_LEVEL_NOTES=Nível baixo\nnotas:\n
+ZERO_LEVEL_COINS=Nenhuma moeda de:\n
+ZERO_LEVEL_NOTES=Nenhuma nota de:\n
+ERR_HOPPER=Hopper em erro\n
+ERR_JCM=Reciclador\nem erro\n
+AVANTI=Continuar
+ANNULLA=Sair
+INDIETRO=Voltar
+VALUTA=Selecionar moeda
+OTHER_VALUTA=outro
+CHIUDI=Sair
+PROSEGUI=Continuar
+SALVA=Guardar
+ERR_CONN=Atenção!\nOperação falhada\nVerifique a ligação\nda máquina.
+ERR_CASHMATIC=Atenção!\nPasta de sistema não presente.\nNão é possível ligar ao\nsistema de gestão.\nVerifique o caminho da pasta.
+I_SI=Sim
+I_NO=Não
+I_SURE=Tem a certeza que quer realizar\nesta operação?
+I_SURE_EXIT=Tem a certeza que quer\nfechar a aplicação?
+
+# frame user
+START_REFILL=Início\nrecarga
+END_REFILL=Fim\nrecarga
+ADMIN=Acesso\nadministrador
+CHANGE_OP=Mudar\noperador
+CHIUSURA=Fecho\nde caixa
+ANNULLA_PAYMENT=Cancelar\npagamento
+STATO=Estado\nmáquina
+IMPOSTAZIONI=Definições
+NEW_USERNAME=Inserir novo username
+NEW_ADMIN=Inserir palavra-passe administrador
+ADMIN_PWD_ERR=Atenção!\nPalavra-passe administrador\nincorreta.
+OP_NOT_AVAILABLE=Atenção!\nUsername incorreto.
+VENDITA=Venda
+REFUND=Reembolso
+
+# frame admin
+PRELIEVO=Levantamento
+SVUOTA_MONETE=Esvaziar\nmoedas
+SVUOTA_BANCONOTE=Esvaziar\nnotas
+CHANGE_PWD=Mudar\npalavra-passe
+OPEN=Abrir\nporta
+AZZERA_STACKER=Reiniciar\ncaixas
+HOME=Menu\nprincipal
+
+# frame impostazioni
+IP=Endereço IP:
+USA_CASHMATIC=Utilizar pasta partilhada
+USA_ENCRYPTED=Modo encrypted
+SUBUSER=Permitir verificação de estado\na subutilizadores
+VENDITA_SUB=Permitir venda\na subutilizadores
+REFUND_SUB=Permitir reembolso\na subutilizadores
+SELECT_LANG=Selecionar idioma
+
+# frame prelievo
+PRELIEVO_TAB_MONETE=Levantamento de moedas\n\nDisponível: %0.2f
+PRELIEVO_TAB_BANC=Levantamento de notas\n\nTotal disponível: %0.2f
+PRELIEVO_TAB_MISTO=Levantamento misto\n\nDisponível: %0.2f
+INSERISCI_IMPORTO=Inserir montante
+INSERISCI_PEZZI=Quantidade
+PEZZI=notas
+PRELEVA_BUTTON=Levantar
+NO_PREL_1=Montante não disponível\nNão é possível realizar o levantamento.
+NO_PREL_2=Inserir montante a levantar\nusando um dos modos de levantamento.
+IMPORTO_KO_1=O formato do montante inserido\nnão está correto.\n\nExemplo de utilização:\n10.00 Euro ou 10 Euro.
+IMPORTO_KO_2=O número de notas inserido\nnão está correto.\n\nExemplo de utilização: 5 notas.
+PREL_INCORSO=Levantamento em curso\nAguarde por favor.
+ERR_PREL_1=Não é possível realizar o levantamento\nVerifique a ligação da máquina.
+ERR_PREL_2=Não é possível realizar o levantamento\nCódigo de erro:
+PREL_COMPLETATO=Levantamento terminado\n\nMontante dispensado: %0.2f
+PREL_NON_COMPLETATO=Levantamento não terminado\n\nMontante dispensado: %0.2f
+MONETE_MISTE=misto
+NO_PREL_MONETA=Montante não disponível\ncom a moeda selecionada.\n\nNão é possível realizar o levantamento.
+
+# svuotamenti
+SVUOTAMENTO_MONETE=Esvaziamento de moedas em curso.\n\nPor favor aguarde o fim da operação.
+SVUOTAMENTO_MONETE_KO=Atenção!\nOperação de esvaziamento\nde moedas falhada.
+SVUOTAMENTO_MONETE_OK=Esvaziamento de moedas concluído.
+SVUOTAMENTO_BANCONOTE=Esvaziamento de notas em curso.\n\nPor favor aguarde o fim da operação.
+SVUOTAMENTO_BANCONOTE_KO=Atenção!\nOperação de esvaziamento\nde notas falhada.
+SVUOTAMENTO_BANCONOTE_OK=Esvaziamento de notas concluído.
+
+# azzera stacker
+AZZ_MONETE=Reiniciar caixa de moedas
+AZZ_BANCONOTE=Reiniciar caixa de notas
+AZZ_KO=Atenção!\nOperação de reinício\nda caixa falhada.
+AZZ_OK=Caixa reiniciada.\n\nRetire fisicamente o dinheiro\nda caixa.
+AZZ_CONTENT=conteúdo: %0.2f
+
+# cambio password
+NEW_PWD=Inserir nova palavra-passe
+REPEAT_PWD=Repetir nova palavra-passe
+CAMBIO_PWD_OK=Palavra-passe alterada\ncom sucesso.
+CAMBIO_PWD_KO=Atenção!\nErro ao alterar\na palavra-passe.
+CAMBIO_PWD_KO_DIFF=Atenção!\nAs duas palavras-passe inseridas\nsão diferentes.
+
+# apri
+OPEN_OK=Porta aberta
+OPEN_KO=Atenção!\nAbertura da porta falhada.
+
+# refill
+REFILL_COMPLETATO=Recarga terminada\n\n
+MONETE_INSERTED=Moedas inseridas: %0.2f
+BANCONOTE_INSERTED=Notas inseridas: %0.2f
+REFILL_END_KO=Atenção!\nOperação de fim de recarga\nfalhada.
+WAIT_REFILL_STIR=Procedimento de fim de recarga em curso
+
+# annulla pagamento
+ANNULLA_PAYMENT_OK=Pagamento cancelado.
+ANNULLA_PAYMENT_KO=Sem pagamento\npara eliminar.
+
+# chiusura cassa
+CHIUSURA_OK=Fecho de caixa efetuado\n\n
+CHIUSURA_DATI_1=- data de início:
+CHIUSURA_DATI_2=- total IN: %0.2f
+CHIUSURA_DATI_3=- total OUT: %0.2f
+CHIUSURA_DATI_4=- total pagamentos: %0.2f
+CHIUSURA_DATI_5=- tot. OP IN: %0.2f
+CHIUSURA_DATI_6=- tot. OP OUT: %0.2f
+CHIUSURA_DATI_7=- conteúdo atual: %0.2f
+CHIUSURA_KO=Atenção!\nOperação de fecho de caixa\nfalhada.
+
+# frame stato
+STATO_MONETE=Moedas\n\nEstado hopper:
+STATO_OK= ok\n\n
+STATO_ERRORE= em erro\n
+DETTAGLIO_MONETE=Detalhes das moedas:\n
+MONETE_WORD=moedas
+CASSA_MONETE=\nCaixa de moedas: %0.2f
+TOTALE_MONETE=\n\nTotal de moedas: %0.2f
+STATO_BANCONOTE=Notas\n\nEstado reciclador:
+DETTAGLIO_BANCONOTE=Detalhes das notas:\n
+BANCONOTE_WORD=notas
+CASSA_BANCONOTE=\nCaixa de notas: %0.2f
+TOTALE_BANCONOTE=\n\nTotal de notas: %0.2f
+
+# frame annulla pagamento
+ANNULLA_INSTR=Cancelamento do pagamento\n\nDevolver o dinheiro inserido\nou aceitar pagamento parcial
+RESTITUISCI_IMP=Devolver
+ANNULLA_PAGAMENTO=Aceitar\npagamento parcial
+SELECT_PAYMENT=Selecionar o pagamento\npara eliminar
+CODICE_PAYMENT=codigo
+
+# frame spegnimento
+SPEGNIMENTO=Desligar\nmáquina
+SPEGNIMENTO_TOT=Desligar\ncompleto
+RIAVVIO=Reiniciar\nsoftware
+SPEGNIMENTO_OK=Operação de encerramento\nconcluída
+RIAVVIO_OK=Operação de reinício\nconcluída
+SPEGNIMENTO_KO=Atenção!\nEncerramento falhado
+RIAVVIO_KO=Atenção!\nReinício falhado
+
+# frame vendita
+VENDITA_LABEL=Inserir o montante\nda venda
+VENDITA_REFUND=Venda reembolsável
+VENDITA_INCORSO=Estado do pagamento %s
+VENDITA_RICHIESTO=Preço
+VENDITA_INSERITO=Inserido
+VENDITA_RESTO=Troco
+VENDITA_ANNULLA=Cancelar\npagamento
+VENDITA_ST_COMPL=concluído
+VENDITA_ST_INCORSO=em curso
+VENDITA_ST_NORESTO=\nnão é possível completar o troco
+ERR_VENDITA_1=Não é possível realizar a venda\nVerifique a ligação da máquina.
+ERR_VENDITA_2=Não é possível realizar a venda\nCódigo de erro:
+VENDITA_HIDE=Esconder
+VENDITA_ST_RETURNED=devolvido
+VENDITA_ST_PARTIAL=\naceite parcialmente
+VENDITA_ST_DELETED=cancelado
+VENDITA_WARNING=Atenção!\nPagamento de venda em curso
+
+# frame refund
+REFUND_LABEL_DATA=Selecione a data do reembolso pedido
+REFUND_LABEL_SELECT=Selecione o pagamento\npara reembolsar
+NO_REFUND_ERR=Não é possível descarregar\na lista de pagamentos
+NO_REFUND_DATE=Nenhum pagamento reembolsável\nna data selecionada
+REFUND_INCORSO=Reembolso em curso\nAguarde por favor.
+ERR_REFUND_1=Não é possível realizar o reembolso\nVerifique a ligação da máquina.
+ERR_REFUND_2=Não é possível realizar o reembolso\nCódigo de erro:
+REFUND_COMPLETATO=Reembolso terminado\n\nMontante dispensado: %0.2f
+REFUND_NON_COMPLETATO=Reembolso não terminado\n\nMontante a reembolsar: %0.2f\n\nMontante dispensado: %0.2f
+
+# frame waiting
+WAIT_TIME=Por favor aguarde %s segundos
+
+# frame JCM
+JCM_TOT=Esvaziamento completo
+JCM_PARZ=Esvaziamento parcial\n(níveis mínimos)
+# frame REFILL
+REFILL_ONLY=Só denom. em reciclagem
+REFILL_ALL=Todas as denominações
+
+# tab RIEPILOGO
+LABEL_BUTTON_RIEPILOGO=Resumo
+RIEPILOGO_1=Resumo da máquina\n(data do último fecho de caixa: %s)\n\nConteúdo atual: %0.2f %s\n\nPagamentos:\n\nrecebidos: %0.2f %s\neliminados: %0.2f %s\npagamentos reais: %0.2f %s\n\nnumerário: %0.2f %s\noutros pagamentos: %0.2f %s\ntroco não pago: %0.2f %s
+RIEPILOGO_2=Operador:\n\ntotal IN: %0.2f %s\ntotal OUT: %0.2f %s
+BUTTON_LISTA_PAGAMENTI=Lista\npagamentos
+NO_PAYMENT_DATE=Nenhum pagamento\nno dia selecionado
+LIST_PAYMENT_LABEL_DATA=Selecione um dia
+LIST_PAYMENT_LABEL_SELECT=Selecione um pagamento\npara mostrar mais detalhes
+RIEPILOGO_PAGAMENTO=Resumo do pagamento:\n\nData: %s\nCodigo: %s\nOperador: %s\nEstado: %s\nQuantia: %0.2f %s\nInserido: %0.2f %s\nTroco: %0.2f %s\nReembolso: %0.2f %s
+STATO_COMPLETED=concluído
+STATO_ANNULLATO=cancelado
+STATO_PARTIAL=parcialmente aceite
+STATO_RETURNED=devolvido
+STATO_PENDING=em curso
+STATO_NOT_COMPLETED=incompleto
+
+# tab REFILL MANUALE
+FUNZ_NON_DISP=Função não disponível\npara este modelo
+REF_MAN_LABEL=Recarga manual JCM
+REF_AUTO_LABEL=Recarga automática\n
+REF_LABEL=Recarga
+REF_MAN_RESP=Pedido de recarga manual enviado\nVerifique o estado da máquina
+
+# tab RIPRISTINO
+LABEL_BUTTON_RIPRISTINO=Restaurar
+ALERT_RIPRISTINO=Atenção: os dados não serão atualizados em tempo real.\nO símbolo "+" significa um excesso de moedas/notas,\no símbolo "-" falta de moedas/notas
+LABEL_RIPRISTINO=Restaurar fundo de caixa
+START_RIPRISTINO=Iniciar\nrestauro
+LABEL_RIPRISTINO_MONETE=Resumo do fundo de caixa em moedas
+LABEL_RIPRISTINO_BANC=Resumo do fundo de caixa em notas
+LABEL_LIV_FONDOCASSA=nível do fundo de caixa
+SVUOTAMENTO_COMPLETATO=Esvaziamento do fundo de caixa terminado.
+TOTALE_SVUOTATO=Total esvaziado: %0.2f
+TOT_SVUOTATO_COINS=Total de moedas esvaziado: %0.2f
+TOT_SVUOTATO_NOTES=Total de notas esvaziado: %0.2f
+STACKER_COINS=Conteúdo da gaveta de moedas: %0.2f
+STACKER_NOTES=Conteúdo da gaveta de notas: %0.2f
+STACKER_DELETE=Quer esvaziar agora o conteúdo das gavetas?
+STACKERS_DELETED=Gavetas esvaziadas.
+LABEL_RIPRISTINO_REFILL=Para atingir o nível\ndo fundo de caixa inserir:
+LABEL_RIPRISTINO_REFILL_CHOOSE=Quer fazer agora uma recarga\ndas moedas/notas em falta?
+LABEL_RIPRISTINO_REFILL_ON=RECARGA EM CURSO
+
+#tab PERIPHERAL
+LABEL_SET_PERIPH=Configurações de periféricos\nAutomatic Cash
+GO_TO_JCM=Configurar\nreciclador
+GO_TO_SH=Configurar\nSmart Hopper
+CONFIG_SH=Configuração Smart Hopper
+CONFIG_RECYCLER=Configuração reciclador
+ACCETTA_LABEL=Aceitar\nmoeda
+RICICLA_LABEL=Reciclar\nmoeda
+MIN_LEV_LABEL=Nível\nfundo de caixa
+MAX_LEV_LABEL=Nível\nmáximo
+ERR_VALORI=Os valores inseridos\nnão estão corretos
+LABEL_CASSETTA=Cassete
+LABEL_DENOM=Denominação\nda nota
+CONF_SH_OK=Configuração Smart Hopper\nconcluída
+CONF_JCM_OK=Configuração reciclador\nconcluída
+ALERT_JCM_NOT_EMPTY=Atenção! Não é possível modificar a\ndenominação das seguintes cassetes:\n\nCassete
+ALERT_JCM_NOT_EMPTY_END=\n\nEsvazie as cassetes e volte\na tentar a operação.
+ALERT_MEI_NOT_EMPTY=Atenção! Não é possível modificar a\ndenominação das cassetes
+ALERT_JCM_2TAGLI=Configuração concluída.\n\nAtenção!\nÉ necessário modificar\nos plásticos nas cassetes
+
+# new interface
+REFILL_IN_CORSO=Recarga em curso\n\nInserido: %0.2f
+PAGAMENTO_COMPLETATO=Pagamento concluído\nObrigado
+EROG_RESTO=Pagamento do troco em curso\nAguarde por favor
+NO_RESTO=Pagamento do troco\nnão concluído\nEm falta: %0.02f
+PREL_IN_CORSO=Levantamento em curso
+PREL_DONE=Levantamento concluído: dispensado %0.2f
+REFILL_DONE=Recarga concluída: inserido %0.02f
+EMPTY_COINS_IN_CORSO=Esvaziamento de moedas em curso
+EMPTY_COINS_DONE=Esvaziamento de moedas concluído: %0.2f
+EMPTY_NOTES_IN_CORSO=Esvaziamento de notas em curso
+EMPTY_NOTES_DONE=Esvaziamento de notas concluído: %0.2f
+CASSA_ATTIVA=Caixa ativa
+TAGLI_JCM=Cassetes Reciclador
+STATO_PAGAMENTO=Estado do pagamento
+PAGO_RICHIESTO=Quantia\ndevida
+PAGO_INSERITO=Inserido
+PAGO_RESTO=Troco
+PAGO_ACC=Aceitar parcial
+PAGO_RESTITUISCI=Devolver
+EROG_REFUND=Reembolso em curso\nAguarde por favor
+REFUND_DONE=Reembolso concluído: dispensado %0.2f
+PULIZIA=Apagar lista de pagamentos,\noperações (ex: recargas)\ne registo de log
+PULIZIA_DONE=Cancelamento efetuado
