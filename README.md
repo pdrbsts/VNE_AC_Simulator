@@ -1,4 +1,4 @@
-# VNE Simulator
+# VNE AC Simulator
 
 ## How to run
 
